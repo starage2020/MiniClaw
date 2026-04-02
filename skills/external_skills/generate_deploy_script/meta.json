@@ -1,0 +1,21 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_deploy_script",
+    "description": "生成 Bash 部署脚本，包含拉取代码、安装依赖、重启服务等步骤。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "project_name": {
+          "type": "string",
+          "description": "项目名称"
+        },
+        "server_ip": {
+          "type": "string",
+          "description": "服务器 IP (占位符)"
+        }
+      },
+      "required": ["project_name"]
+    }
+  }
+}

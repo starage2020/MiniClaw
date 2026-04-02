@@ -1,0 +1,17 @@
+{
+  "type": "function",
+  "function": {
+    "name": "create_user_story_map",
+    "description": "根据产品主题，生成用户故事地图 (User Story Map) 的 Markdown 表格，包含骨干活动和详细任务。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "产品主题或功能模块，例如 '电商购物车'"
+        }
+      },
+      "required": ["topic"]
+    }
+  }
+}

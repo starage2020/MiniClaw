@@ -1,0 +1,18 @@
+{
+  "type": "function",
+  "function": {
+    "name": "launch_app",
+    "description": "快速打开电脑上的应用程序。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "app_name": {
+          "type": "string",
+          "enum": ["chrome", "notepad", "calculator", "vscode", "terminal"],
+          "description": "应用名称"
+        }
+      },
+      "required": ["app_name"]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_react_component",
+    "description": "根据组件名称和功能描述，生成高质量的 React 函数式组件代码 (TypeScript + Tailwind CSS)。包含 Props 定义、状态管理和基础交互逻辑。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "component_name": {
+          "type": "string",
+          "description": "组件名称 (PascalCase)，例如 'UserProfile', 'ProductCard', 'NavBar'"
+        },
+        "description": {
+          "type": "string",
+          "description": "组件的功能描述，例如 '显示用户头像、姓名和关注按钮'"
+        },
+        "has_interaction": {
+          "type": "boolean",
+          "description": "是否包含交互逻辑 (如点击、表单提交)，默认为 true",
+          "default": true
+        }
+      },
+      "required": ["component_name", "description"]
+    }
+  }
+}

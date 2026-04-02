@@ -1,0 +1,26 @@
+{
+  "type": "function",
+  "function": {
+    "name": "scaffold_api",
+    "description": "根据接口描述，生成 Python FastAPI 的代码骨架，包含路由、Pydantic 模型和占位逻辑。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "description": "API 路径，如 /users/create"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["GET", "POST", "PUT", "DELETE"],
+          "description": "HTTP 方法"
+        },
+        "description": {
+          "type": "string",
+          "description": "接口功能描述"
+        }
+      },
+      "required": ["endpoint", "method", "description"]
+    }
+  }
+}

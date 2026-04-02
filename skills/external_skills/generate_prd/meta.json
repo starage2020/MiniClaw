@@ -1,0 +1,21 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_prd",
+    "description": "根据用户需求描述，生成一份结构化的产品需求文档 (PRD)，包含背景、目标、用户故事、功能列表，并保存为 Markdown 文件。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "product_name": {
+          "type": "string",
+          "description": "产品名称，例如 '微信聊天助手'"
+        },
+        "requirements": {
+          "type": "string",
+          "description": "详细的需求描述或想法"
+        }
+      },
+      "required": ["product_name", "requirements"]
+    }
+  }
+}

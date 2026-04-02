@@ -1,0 +1,22 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_risk_register",
+    "description": "基于项目类型生成专业的风险登记册。包含风险识别、概率/影响评分、风险值计算 (Exposure)、优先级排序及具体的缓解与应急策略。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "project_type": {
+          "type": "string",
+          "description": "项目类型，例如 'AI 大模型应用', '金融支付系统', '电商小程序', '数据迁移'"
+        },
+        "context": {
+          "type": "string",
+          "description": "项目特殊背景或约束，例如 '工期非常紧', '使用新技术栈', '合规要求高'",
+          "default": "无特殊背景"
+        }
+      },
+      "required": ["project_type"]
+    }
+  }
+}

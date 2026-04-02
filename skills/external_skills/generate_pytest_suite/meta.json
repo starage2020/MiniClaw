@@ -1,0 +1,21 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_pytest_suite",
+    "description": "根据函数描述，生成 Pytest 单元测试代码，包含正常用例和边界用例。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "function_name": {
+          "type": "string",
+          "description": "被测函数名"
+        },
+        "logic_desc": {
+          "type": "string",
+          "description": "函数逻辑描述"
+        }
+      },
+      "required": ["function_name", "logic_desc"]
+    }
+  }
+}

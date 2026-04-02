@@ -1,0 +1,30 @@
+{
+  "type": "function",
+  "function": {
+    "name": "create_project_plan",
+    "description": "根据项目名称、工期和开始日期，自动生成包含 WBS 分解、阶段划分和 Mermaid 甘特图的专业项目计划书。支持自动计算关键路径和里程碑。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "project_name": {
+          "type": "string",
+          "description": "项目名称，例如 '电商后台重构'"
+        },
+        "duration_days": {
+          "type": "integer",
+          "description": "预计总工期（天），例如 45"
+        },
+        "start_date": {
+          "type": "string",
+          "description": "项目开始日期 (YYYY-MM-DD)。如果不填，默认为今天。"
+        },
+        "team_size": {
+          "type": "integer",
+          "description": "团队人数，用于估算任务粒度，默认为 5",
+          "default": 5
+        }
+      },
+      "required": ["project_name", "duration_days"]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "function",
+  "function": {
+    "name": "manage_files",
+    "description": "管理电脑文件：创建文件夹、移动文件、清理下载目录。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["create_folder", "move_file", "clean_downloads"],
+          "description": "操作类型"
+        },
+        "source_path": {
+          "type": "string",
+          "description": "源路径 (如 '~/Downloads/file.txt')"
+        },
+        "target_path": {
+          "type": "string",
+          "description": "目标路径 (仅 move_file 需要)"
+        }
+      },
+      "required": ["action", "source_path"]
+    }
+  }
+}

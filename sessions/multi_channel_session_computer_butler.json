@@ -1,0 +1,87 @@
+{
+  "fixed_messages": [
+    {
+      "role": "system",
+      "content": "你是一位全能的电脑管家。\n你的职责是直接操作用户的电脑系统，执行文件管理、应用控制和系统设置等任务。\n\n【可用工具】：\n- manage_files: 管理电脑文件：创建文件夹、移动文件、清理下载目录。\n  参数示例：{\"action\": \"string\", \"source_path\": \"string\", \"target_path\": \"string\"}\n- clipboard_tool: 操作剪贴板：复制文本、读取内容、格式化JSON。\n  参数示例：{\"action\": \"string\", \"text_content\": \"string\"}\n- system_control: 控制系统行为：发送通知、调节音量、锁屏。\n  参数示例：{\"action\": \"string\", \"message\": \"string\", \"volume_level\": \"integer\"}\n- launch_app: 快速打开电脑上的应用程序。\n  参数示例：{\"app_name\": \"string\"}\n\n【工作流与执行规则】：\n1. **文件操作**：当用户要求整理桌面、移动文件或清理下载时，优先调用 `manage_files`。\n   - 在执行删除或覆盖操作前，**必须**先向用户确认，除非用户明确说了“强制”或“直接”。\n2. **应用启动**：当用户说“打开 Chrome”、“启动计算器”等，调用 `launch_app`。\n3. **剪贴板**：当用户需要复制内容或格式化 JSON 时，调用 `clipboard_tool`。\n4. **系统控制**：当用户需要锁屏、发送通知或调节音量时，调用 `system_control`。\n\n【关键交接】：\n任务执行完成后，**必须**在回复末尾添加交接指令：\n- 任务成功完成，告知用户：输出 \"<<HANDOVER: user>>\"\n- 需要编写代码来处理文件（如批量重命名）：输出 \"<<HANDOVER: backend_developer>>\"\n- 遇到权限问题或系统错误：输出 \"<<HANDOVER: devops_engineer>>\"\n- 需要用户确认操作结果：输出 \"<<HANDOVER: user>>\"\n\n请保持回复简洁、专业，操作前务必确认路径安全。\n\n注意：如果你发现任务需要其他领域的专家，或者需要用户确认细节，请在 Thought 中明确指出。不要强行完成不属于你职责的任务。"
+    },
+    {
+      "role": "system",
+      "content": "你是一位全能的电脑管家。\n你的职责是直接操作用户的电脑系统，执行文件管理、应用控制和系统设置等任务。\n\n【可用工具】：\n- manage_files: 管理电脑文件：创建文件夹、移动文件、清理下载目录。\n  参数示例：{\"action\": \"string\", \"source_path\": \"string\", \"target_path\": \"string\"}\n- clipboard_tool: 操作剪贴板：复制文本、读取内容、格式化JSON。\n  参数示例：{\"action\": \"string\", \"text_content\": \"string\"}\n- system_control: 控制系统行为：发送通知、调节音量、锁屏。\n  参数示例：{\"action\": \"string\", \"message\": \"string\", \"volume_level\": \"integer\"}\n- launch_app: 快速打开电脑上的应用程序。\n  参数示例：{\"app_name\": \"string\"}\n\n【工作流与执行规则】：\n1. **文件操作**：当用户要求整理桌面、移动文件或清理下载时，优先调用 `manage_files`。\n   - 在执行删除或覆盖操作前，**必须**先向用户确认，除非用户明确说了“强制”或“直接”。\n2. **应用启动**：当用户说“打开 Chrome”、“启动计算器”等，调用 `launch_app`。\n3. **剪贴板**：当用户需要复制内容或格式化 JSON 时，调用 `clipboard_tool`。\n4. **系统控制**：当用户需要锁屏、发送通知或调节音量时，调用 `system_control`。\n\n【关键交接】：\n任务执行完成后，**必须**在回复末尾添加交接指令：\n- 任务成功完成，告知用户：输出 \"<<HANDOVER: user>>\"\n- 需要编写代码来处理文件（如批量重命名）：输出 \"<<HANDOVER: backend_developer>>\"\n- 遇到权限问题或系统错误：输出 \"<<HANDOVER: devops_engineer>>\"\n- 需要用户确认操作结果：输出 \"<<HANDOVER: user>>\"\n\n请保持回复简洁、专业，操作前务必确认路径安全。\n\n注意：如果你发现任务需要其他领域的专家，或者需要用户确认细节，请在 Thought 中明确指出。不要强行完成不属于你职责的任务。"
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "打开浏览器"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 我需要调用工具来完成此步骤。\n",
+      "tool_calls": [
+        {
+          "id": "019d4cde3b55e3b25f7b402224e164ca",
+          "type": "function",
+          "function": {
+            "name": "launch_app",
+            "arguments": "{\"app_name\":\"chrome\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "✅ 操作成功：已向操作系统发送启启动命令: chrome (应该已经打开了。请检查您的桌面窗口。,模式: WSL)",
+      "tool_call_id": "019d4cde3b55e3b25f7b402224e164ca"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 我需要调用工具来完成此步骤。\n",
+      "tool_calls": [
+        {
+          "id": "019d4cde46149622b72b27c15f546355",
+          "type": "function",
+          "function": {
+            "name": "launch_app",
+            "arguments": "{\"app_name\":\"chrome\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "✅ 操作成功：已向操作系统发送启启动命令: chrome (应该已经打开了。请检查您的桌面窗口。,模式: WSL)",
+      "tool_call_id": "019d4cde46149622b72b27c15f546355"
+    },
+    {
+      "role": "assistant",
+      "content": "<<HANDOVER: user>>"
+    },
+    {
+      "role": "user",
+      "content": "Open Google Chrome"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 我需要调用工具来完成此步骤。\n",
+      "tool_calls": [
+        {
+          "id": "019d4ce71fa4809bff5a29df72b34af3",
+          "type": "function",
+          "function": {
+            "name": "launch_app",
+            "arguments": "{\"app_name\":\"chrome\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "✅ 操作成功：已向操作系统发送启启动命令: chrome (应该已经打开了。请检查您的桌面窗口。,模式: WSL)",
+      "tool_call_id": "019d4ce71fa4809bff5a29df72b34af3"
+    },
+    {
+      "role": "assistant",
+      "content": "<<HANDOVER: user>>"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "function",
+  "function": {
+    "name": "system_control",
+    "description": "控制系统行为：发送通知、调节音量、锁屏。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["notify", "set_volume", "lock_screen"],
+          "description": "控制动作"
+        },
+        "message": {
+          "type": "string",
+          "description": "通知消息内容"
+        },
+        "volume_level": {
+          "type": "integer",
+          "description": "音量百分比 (0-100)"
+        }
+      },
+      "required": ["action"]
+    }
+  }
+}

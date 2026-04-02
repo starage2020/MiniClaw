@@ -1,0 +1,22 @@
+{
+  "type": "function",
+  "function": {
+    "name": "optimize_css",
+    "description": "将描述的样式需求转换为 Tailwind CSS 类名或标准 CSS 代码。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "style_desc": {
+          "type": "string",
+          "description": "样式描述，如 '一个红色的圆角按钮，悬停变深'"
+        },
+        "framework": {
+          "type": "string",
+          "enum": ["tailwind", "css"],
+          "description": "目标框架"
+        }
+      },
+      "required": ["style_desc", "framework"]
+    }
+  }
+}

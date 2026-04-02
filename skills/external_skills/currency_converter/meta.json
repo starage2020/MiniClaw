@@ -1,0 +1,24 @@
+{
+  "type": "function",
+  "function": {
+    "name": "currency_converter",
+    "description": "用于查询实时汇率并进行货币转换。当用户询问“多少钱”、“汇率”、“兑换”或涉及外币计算时必须调用。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "需要转换的金额数值，例如 600"
+        },
+        "to_currency": {
+          "type": "string",
+          "description": "目标货币的代码或名称，例如 'CNY', '人民币', 'USD'"
+        }
+      },
+      "required": [
+        "amount",
+        "to_currency"
+      ]
+    }
+  }
+}

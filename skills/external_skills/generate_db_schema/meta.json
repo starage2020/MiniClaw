@@ -1,0 +1,22 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_db_schema",
+    "description": "根据业务需求，生成 SQL DDL 建表语句 (MySQL/PostgreSQL)，包含主键、外键和索引。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "business_logic": {
+          "type": "string",
+          "description": "业务逻辑描述"
+        },
+        "db_type": {
+          "type": "string",
+          "enum": ["MySQL", "PostgreSQL"],
+          "description": "数据库类型"
+        }
+      },
+      "required": ["business_logic", "db_type"]
+    }
+  }
+}

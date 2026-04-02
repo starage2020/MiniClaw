@@ -1,0 +1,22 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_mock_data",
+    "description": "生成用于测试的 JSON 格式 Mock 数据。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "data_type": {
+          "type": "string",
+          "description": "数据类型，如 'user_list', 'order'"
+        },
+        "count": {
+          "type": "integer",
+          "description": "生成条数",
+          "default": 5
+        }
+      },
+      "required": ["data_type"]
+    }
+  }
+}

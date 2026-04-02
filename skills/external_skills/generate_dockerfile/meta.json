@@ -1,0 +1,22 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_dockerfile",
+    "description": "根据应用类型和语言，生成最佳实践的 Dockerfile。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["python", "node", "go", "java"],
+          "description": "编程语言"
+        },
+        "app_port": {
+          "type": "integer",
+          "description": "应用端口"
+        }
+      },
+      "required": ["language", "app_port"]
+    }
+  }
+}

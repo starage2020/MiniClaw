@@ -1,0 +1,6 @@
+pydantic>=2.0.0
+httpx>=0.24.0
+python-dotenv>=1.0.0
+fastapi
+ uvicorn
+# 如果需要接入微信，可能需要 wechaty，这里先列出基础依赖

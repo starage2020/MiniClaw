@@ -1,0 +1,22 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_architecture_diagram",
+    "description": "根据系统描述，生成 Mermaid 语法的系统架构图或流程图代码，并保存为 .mmd 文件。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "system_desc": {
+          "type": "string",
+          "description": "系统的详细描述"
+        },
+        "diagram_type": {
+          "type": "string",
+          "enum": ["flowchart", "sequenceDiagram", "erDiagram", "graph TD"],
+          "description": "图表类型"
+        }
+      },
+      "required": ["system_desc", "diagram_type"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "function",
+  "function": {
+    "name": "clipboard_tool",
+    "description": "操作剪贴板：复制文本、读取内容、格式化JSON。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["copy", "paste", "format_json"],
+          "description": "操作类型"
+        },
+        "text_content": {
+          "type": "string",
+          "description": "要复制的文本内容"
+        }
+      },
+      "required": ["action"]
+    }
+  }
+}
